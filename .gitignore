@@ -1,0 +1,8 @@
+dist/
+build/
+*.whl
+*.tar.gz
+*.zip
+__pycache__/
+*.pyc
+.venv/

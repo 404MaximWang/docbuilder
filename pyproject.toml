@@ -1,0 +1,20 @@
+[project]
+name = "docbuilder"
+version = "10.0.0"
+description = "Source-built Python wheels for ONLYOFFICE Document Builder with sdkjs-forms enabled."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+keywords = ["onlyoffice", "documentbuilder", "docbuilder", "docx", "pdf", "sdkjs-forms"]
+classifiers = [
+    "License :: OSI Approved :: GNU Affero General Public License v3 (AGPLv3)",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Homepage = "https://github.com/404MaximWang/docbuilder"
+Repository = "https://github.com/404MaximWang/docbuilder"
+Issues = "https://github.com/404MaximWang/docbuilder/issues"
