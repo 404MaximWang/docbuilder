@@ -12,8 +12,8 @@ This repository packages prebuilt Python wheels compiled directly from the open-
 | --- | --- | --- | --- |
 | Linux | x86_64 | `py3-none-manylinux_2_17_x86_64` | Available in Releases |
 | Linux | ARM64 (aarch64) | `py3-none-manylinux_2_17_aarch64` | Available in Releases |
-| Windows | x86_64 (AMD64) | `py3-none-win_amd64` | Pending release upload |
-| Windows | ARM64 | `py3-none-win_arm64` | Pending release upload |
+| Windows | x86_64 (AMD64) | `py3-none-win_amd64` | Available in Releases |
+| Windows | ARM64 | `py3-none-win_arm64` | Available in Releases |
 
 ## Installation
 
