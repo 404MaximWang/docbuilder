@@ -1,43 +1,47 @@
-# docbuilder
+# kleio-runtime
 
-Community source-built Python wheels for ONLYOFFICE Document Builder (`10.0.0`) with the `sdkjs-forms` addon enabled.
+Self-contained Python runtime wheels for Kleio powered by customized ONLYOFFICE Document Builder (`10.0.5`).
 
 ## Overview
 
-This repository packages prebuilt Python wheels compiled directly from the open-source upstream ONLYOFFICE repositories rather than proprietary binary distributions. Every wheel bundles the Python wrapper, native shared libraries, JavaScript engine assets, form extensions, fonts, and conversion binaries into a self-contained distribution.
+`kleio-runtime` (`v0.1.0`) packages the Python binding (`kleio_runtime`), native shared libraries, JavaScript engine assets (`sdkjs` with `sdkjs-forms` enabled), font tables (`AllFonts.js`), empty document templates, dictionaries, and conversion binaries into a self-contained wheel with `@loader_path` rpaths and preserved Mach-O signatures.
+
+Engine highlights (`10.0.5`):
+
+- Built-in Kleio Layer 1 RPC helpers
+- OMML math AST support
+- Save-rewrite fixes and `sdkjs-forms` enabled
 
 ## Supported Platforms
 
 | Operating System | Architecture | Wheel Tag | Status |
 | --- | --- | --- | --- |
-| Linux | x86_64 | `py3-none-manylinux_2_17_x86_64` | Available in Releases |
-| Linux | ARM64 (aarch64) | `py3-none-manylinux_2_17_aarch64` | Available in Releases |
-| Windows | x86_64 (AMD64) | `py3-none-win_amd64` | Available in Releases |
-| Windows | ARM64 | `py3-none-win_arm64` | Available in Releases |
+| macOS | Apple Silicon (`arm64`) | `py3-none-macosx_11_0_arm64` | Available (`v0.1.0`) |
 
 ## Installation
 
-Download the matching wheel file for your operating system and CPU architecture from the GitHub Releases page, then install it with `pip` or `uv`:
+Install directly from GitHub Releases with `uv` or `pip`:
 
-- Download the `.whl` artifact matching your platform from the latest release.
-- Install the downloaded wheel file into a Python 3.8+ virtual environment.
+```bash
+uv pip install https://github.com/404MaximWang/kleio-runtime/releases/download/v0.1.0/kleio_runtime-0.1.0-py3-none-macosx_11_0_arm64.whl
+```
 
-## Upstream Sources and Build Configuration
+## Public API
 
-All artifacts in this release are built from the upstream ONLYOFFICE `master` branch corresponding to build version `10.0.0`, with the following configuration:
-
-- Build orchestration: `ONLYOFFICE/build_tools`
-- Core engine and converters: `ONLYOFFICE/core`
-- Editor runtime and extensions: `ONLYOFFICE/sdkjs` and `ONLYOFFICE/sdkjs-forms`
-- Auxiliary assets: `ONLYOFFICE/core-fonts`, `ONLYOFFICE/dictionaries`, `ONLYOFFICE/document-templates`, and `ONLYOFFICE/web-apps`
-- Enabled module and addon: `builder` with `sdkjs-forms`
-
-Windows ARM64 packages are cross-compiled on an x86_64 Windows host using Visual Studio 2019 ARM64 toolchains and ship minified JavaScript runtime bundles in place of host-generated binary snapshots.
+`import kleio_runtime` exposes `__version__` (`"0.1.0"`), `__engine_version__` (`"10.0.5"`), `get_runtime_dir()`, `CDocBuilder`, `CDocBuilderValue`, `CDocBuilderContext`, `CDocBuilderContextScope`, `FileTypes`, and `registerLibrary`.
 
 ## Local Wheel Packaging
 
-To assemble a wheel locally from a compiled distribution archive (`.tar.gz` for Linux or `.zip` for Windows), run `scripts/build_wheel.py` with Python 3.8+ and pass the archive path, target platform tag, and version string.
+Run `scripts/build_wheel.py` against a compiled `deploy/mac_arm64` directory:
+
+```bash
+python3 scripts/build_wheel.py \
+  --deploy-dir /Users/maxim/work/DocumentBuilder/deploy/mac_arm64 \
+  --aux-wheel /Users/maxim/work/DocumentBuilder/deploy/docbuilder-10.0.5-py3-none-macosx_11_0_arm64.whl \
+  --platform-tag macosx_11_0_arm64 \
+  --version 0.1.0
+```
 
 ## License
 
-This distribution is licensed under the GNU Affero General Public License v3.0 (`AGPL-3.0`). See [LICENSE](LICENSE) for the full license text and upstream compliance terms.
+Licensed under the GNU Affero General Public License v3.0 (`AGPL-3.0-only`). See [LICENSE](LICENSE) for details.
